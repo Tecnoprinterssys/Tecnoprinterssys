@@ -396,7 +396,9 @@ export function AppProvider({ children }) {
     localStorage.removeItem('techfix_sesion');
   };
 
-  const rolActual = usuarioSesion ? roles.find(r => r.id === usuarioSesion.rol_id) : null;
+  const rolActual = usuarioSesion
+  ? roles.find(r => String(r.id) === String(usuarioSesion.rol_id))
+  : null;
 
   const generarCodigoSeguimiento = () => 'TK-' + Math.random().toString(36).substring(2, 6).toUpperCase();
 
