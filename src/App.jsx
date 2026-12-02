@@ -3276,17 +3276,82 @@ function MainApp() {
               </select>
             </div>
 
-            <div className="space-y-2 pt-2">
-              <label className="text-xs font-bold text-slate-400 uppercase">Artículos / Ítems en Factura</label>
-              {itemsVenta.map((it, idx) => (
-                <div key={idx} className="flex gap-2">
-                  <input placeholder="Descripción repuesto..." className="flex-1 bg-slate-800 border border-slate-700 p-2 rounded-xl text-xs text-white" value={it.descripcion} onChange={e => { const n = [...itemsVenta]; n[idx].descripcion = e.target.value; setItemsVenta(n); }} />
-                  <input type="number" placeholder="Cant." className="w-16 bg-slate-800 border border-slate-700 p-2 rounded-xl text-xs text-white text-center" value={it.cantidad} onChange={e => { const n = [...itemsVenta]; n[idx].cantidad = Number(e.target.value); setItemsVenta(n); }} />
-                  <input type="number" placeholder="Precio ($)" className="w-28 bg-slate-800 border border-slate-700 p-2 rounded-xl text-xs text-white" value={it.precio} onChange={e => { const n = [...itemsVenta]; n[idx].precio = Number(e.target.value); setItemsVenta(n); }} />
-                </div>
-              ))}
-              <button type="button" onClick={() => setItemsVenta([...itemsVenta, { descripcion: '', cantidad: 1, precio: 0 }])} className="text-xs text-indigo-400 font-bold hover:underline">+ Añadir otro ítem</button>
-            </div>
+            
+<div className="space-y-2 pt-2">
+  <label className="text-xs font-bold text-slate-400 uppercase">
+    Artículos / Ítems en Factura
+  </label>
+
+  {itemsVenta.map((it, idx) => (
+    <div
+      key={idx}
+      className="flex items-center gap-2 bg-slate-800/60 border border-slate-700 rounded-xl p-2"
+    >
+      <input
+        placeholder="Descripción repuesto..."
+        className="flex-1 min-w-0 bg-slate-800 border border-slate-700 p-2 rounded-xl text-xs text-white"
+        value={it.descripcion}
+        onChange={e => {
+          const n = [...itemsVenta];
+          n[idx] = { ...n[idx], descripcion: e.target.value };
+          setItemsVenta(n);
+        }}
+      />
+
+      <input
+        type="number"
+        min="1"
+        placeholder="Cant."
+        className="w-16 shrink-0 bg-slate-800 border border-slate-700 p-2 rounded-xl text-xs text-white text-center"
+        value={it.cantidad}
+        onChange={e => {
+          const n = [...itemsVenta];
+          n[idx] = { ...n[idx], cantidad: Number(e.target.value) };
+          setItemsVenta(n);
+        }}
+      />
+
+      <input
+        type="number"
+        min="0"
+        placeholder="Precio ($)"
+        className="w-24 sm:w-28 shrink-0 bg-slate-800 border border-slate-700 p-2 rounded-xl text-xs text-white"
+        value={it.precio}
+        onChange={e => {
+          const n = [...itemsVenta];
+          n[idx] = { ...n[idx], precio: Number(e.target.value) };
+          setItemsVenta(n);
+        }}
+      />
+
+      <button
+        type="button"
+        onClick={() => {
+          setItemsVenta(prev => prev.filter((_, i) => i !== idx));
+        }}
+        title="Eliminar este ítem"
+        aria-label={`Eliminar ítem ${idx + 1}`}
+        className="w-9 h-9 shrink-0 flex items-center justify-center rounded-lg bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-black text-lg transition shadow-md"
+      >
+        ×
+      </button>
+    </div>
+  ))}
+
+  <button
+    type="button"
+    onClick={() =>
+      setItemsVenta(prev => [
+        ...prev,
+        { descripcion: '', cantidad: 1, precio: 0 }
+      ])
+    }
+    className="text-xs text-indigo-400 font-bold hover:text-indigo-300 hover:underline"
+  >
+    + Añadir otro ítem
+  </button>
+</div>
+
 
             <div className="bg-slate-800/50 p-3 rounded-xl border border-slate-700 space-y-2">
               <label className="flex items-center gap-2 text-xs font-bold text-emerald-400 cursor-pointer">
